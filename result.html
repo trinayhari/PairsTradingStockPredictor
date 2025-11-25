@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profit and Loss Tracker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        #pl-info {
+            margin: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+        .profit {
+            color: green;
+        }
+        .loss {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <h1>Real-Time Profit and Loss Tracker</h1>
+    <div id="pl-info">
+        <h2>Current Profit and Loss</h2>
+        <p id="profit-loss-status">Loading...</p>
+    </div>
+
+    <script>
+        // Sample data structure for tracking trades
+        const trades = [
+            { id: 1, symbol: 'AAPL', entryPrice: 150, quantity: 10 },
+            { id: 2, symbol: 'GOOGL', entryPrice: 2800, quantity: 5 },
+            // Add more trades as needed
+        ];
+
+        async function fetchCurrentPrices() {
+            // Simulated API call to fetch current prices
+            const prices = {
+                'AAPL': 155, // Simulated current price for AAPL
+                'GOOGL': 2750 // Simulated current price for GOOGL
+            };
+            return prices;
+        }
+
+        async function updateTradeExitPrices() {
+            const currentPrices = await fetchCurrentPrices();
+            trades.forEach(trade => {
+                trade.exitPrice = currentPrices[trade.symbol];
+            });
+        }
+
+        function calculateProfitLoss(trade) {
+            const profitLoss = (trade.exitPrice - trade.entryPrice) * trade.quantity;
+            return profitLoss;
+        }
+
+        async function updateProfitLossDisplay() {
+            await updateTradeExitPrices();
+            let totalProfitLoss = 0;
+            trades.forEach(trade => {
+                totalProfitLoss += calculateProfitLoss(trade);
+            });
+
+            const plStatus = document.getElementById('profit-loss-status');
+            plStatus.textContent = `Total P&L: $${totalProfitLoss.toFixed(2)} (${((totalProfitLoss / (trades.reduce((acc, trade) => acc + (trade.entryPrice * trade.quantity), 0)) || 1) * 100).toFixed(2)}%)`;
+            plStatus.className = totalProfitLoss >= 0 ? 'profit' : 'loss';
+        }
+
+        // Simulate real-time updates
+        setInterval(updateProfitLossDisplay, 5000); // Update every 5 seconds
+        updateProfitLossDisplay(); // Initial call
+    </script>
+</body>
+</html>

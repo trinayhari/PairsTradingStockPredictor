@@ -31,4 +31,43 @@ window.addEventListener('DOMContentLoaded', event => {
         });
     });
 
+    // Real-time profit and loss calculations
+    const profitLossDisplay = document.getElementById('profitLossDisplay');
+    const tradeInputs = document.querySelectorAll('.trade-input');
+
+    tradeInputs.forEach(input => {
+        input.addEventListener('input', calculateProfitLoss);
+    });
+
+    function calculateProfitLoss() {
+        let totalProfitLoss = 0;
+        tradeInputs.forEach(input => {
+            const value = parseFloat(input.value) || 0;
+            totalProfitLoss += value;
+        });
+        profitLossDisplay.textContent = `Total Profit/Loss: $${totalProfitLoss.toFixed(2)}`;
+    }
+
+    // Fetch real-time stock prices
+    async function fetchStockPrices() {
+        try {
+            const response = await fetch('https://api.example.com/stock-prices'); // Replace with actual API
+            const data = await response.json();
+            updateTradeInputs(data);
+        } catch (error) {
+            console.error('Error fetching stock prices:', error);
+        }
+    }
+
+    function updateTradeInputs(data) {
+        tradeInputs.forEach((input, index) => {
+            if (data[index]) {
+                input.value = data[index].currentPrice; // Assuming data[index] contains currentPrice
+                calculateProfitLoss();
+            }
+        });
+    }
+
+    // Fetch stock prices every 10 seconds
+    setInterval(fetchStockPrices, 10000);
 });
