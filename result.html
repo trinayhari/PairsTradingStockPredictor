@@ -65,7 +65,7 @@
             });
 
             const plStatus = document.getElementById('profit-loss-status');
-            plStatus.textContent = `Total P&L: $${totalProfitLoss.toFixed(2)}`;
+            plStatus.textContent = `Total P&L: $${totalProfitLoss.toFixed(2)} (${((totalProfitLoss / (trades.reduce((acc, trade) => acc + (trade.entryPrice * trade.quantity), 0)) || 1) * 100).toFixed(2)}%)`;
             plStatus.className = totalProfitLoss >= 0 ? 'profit' : 'loss';
         }
 
