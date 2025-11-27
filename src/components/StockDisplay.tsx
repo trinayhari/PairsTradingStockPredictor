@@ -1,7 +1,7 @@
 import React from 'react';
 
 const StockDisplay: React.FC = () => {
-    const stockSymbol = 'NVDA'; // Updated to NVIDIA stock symbol
+    const stockSymbol = 'NVIDIA'; // Updated to NVIDIA stock symbol
 
     return (
         <div>

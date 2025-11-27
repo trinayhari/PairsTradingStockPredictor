@@ -14,7 +14,7 @@ class StockService {
     }
 
     async getNvidiaStockData() {
-        return this.getStockData('NVDA');
+        return this.getStockData('NVIDIA');
     }
 }
 
