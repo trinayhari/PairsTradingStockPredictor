@@ -11,3 +11,10 @@ const fetchNVDAStockData = async () => {
 };
 
 // Existing functionality here
+
+const displayNVDAStockData = async () => {
+    const data = await fetchNVDAStockData();
+    console.log('NVDA Stock Data:', data);
+};
+
+displayNVDAStockData();
